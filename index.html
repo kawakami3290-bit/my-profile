@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>自己紹介｜川上</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Fonts: 丸みのある可愛い日本語フォント -->
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-flex">
+    <div class="profile-text">
+      <h1>川上</h1>
+      <p>
+        出身地：鳥取じゃない方⛩<br>
+        趣味：アニメ📖・ゲーム🎮・イラスト🖊・音楽♪・料理🍳
+      </p>
+    </div>
+    <div class="profile-image-box">
+      <img src="cafe.png" alt="写真" class="profile-img">
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="blog">
+      <div class="blog-post">
+        <h3>「私について」</h3>
+        <p>
+          いきなりですが、私の人生についてお話させていただきたいです。<br>
+          私は島根県という自然豊かな場所で生まれ、お外でたくさん遊び、環境にも恵まれ元気いっぱいに育ちました。<br>
+          小学生になり、パソコンが家に設置されるまでは...。<br>
+          それからは友達とゲームをするのが趣味になり、狂ったようにお家で遊んでおりました。<br>
+          中学生になり、授業で簡単なプログラミングを体験する機会がありました。<br>
+          とても難しく苦戦したのを今でも覚えています。<br>
+          高校はパソコン製造業に就きたいと考え電子機械科を選びましたが、<br>
+          初めてのアルバイト代でパソコンを自作し、それで満足してしまいました。<br>
+          3年生からコースが分かれ、情報系でパソコンやプログラミングを学び、<br>
+          ”自分が書いたコードが動く”ことに達成感を覚えました。<br>
+          ついに就職活動が始まりました！が...。なぜかお世話になっていた親戚のいる、調理の道を選びました。<br>
+          5年間の経験を積み、調理師免許を取得しました。<br>
+          その後、友人の紹介で東京にしかない企業に転職したのですが、<br>
+          やりがいや将来性を感じられず自分のしたいことについて考えるようになりました。<br>
+          ここでプログラミングの達成感を思い出し、改めてプログラマーに挑戦しようと決意しました。<br>
+          実は、兄や友人もIT業界の最前線で働いていて、<br>
+          「少しでも楽しいと思えたのなら、挑戦したほうがいい。」と背中を押してくれました。<br>
+          フロントエンドは結果が見えやすく未経験から入りやすい上、達成感も得られやすいと感じ学び始めました。<br>
+          将来的にはシステムエンジニアやプロジェクトリーダーを目指し、持ち前の明るさでチームの中核を担っていきたいです。<br>
+          特にIT業界はこれからも需要のあるお仕事なので、私の手でどんどん環境を良くしていけたらいいと考えております。<br>
+          もう一つ目標がありまして、趣味でイラストを描いているのですが、<br>
+          もっとプログラムを学んで、イラストを使ったいろんな人に楽しんでもらえるようなアプリを作りたいです。<br>
+          以上が「私について」です。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>イラスト(下手ですが...)</h2>
+    <div class="illust-row">
+      <img src="koishi.png" alt="イラスト1">
+      <img src="koishi1.png" alt="イラスト2">
+      <img src="tei.png" alt="イラスト3">
+      <img src="bisuke.png" alt="イラスト4">
+      <img src="kirua.png" alt="イラスト5">
+      <img src="nashiensu.png" alt="イラスト6">
+    </div>
+  </section>
+
+  <!-- 花びらアニメーション -->
+  <script>
+    const petalImg = "sakura.png";
+    function createPetal() {
+      const petal = document.createElement("img");
+      petal.src = petalImg;
+      petal.className = "petal";
+      petal.style.left = Math.random() * window.innerWidth + "px";
+      petal.style.animationDuration = (Math.random() * 2 + 4) + "s";
+      petal.style.opacity = Math.random()*0.7+0.3;
+      petal.style.top = "-40px";
+      document.body.appendChild(petal);
+
+      setTimeout(() => petal.remove(), 7000);
+    }
+    setInterval(createPetal, 500);
+  </script>
+</body>
+</html>

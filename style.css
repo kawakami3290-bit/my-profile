@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Kiwi+Maru:wght@500&display=swap');
+
+body {
+  font-family: 'Zen Maru Gothic', 'Kiwi Maru', 'Arial', sans-serif;
+  background: url("usagi.png") no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  min-height: 100vh;
+  color: #5d5778;
+  overflow-x: hidden;
+  box-shadow: 0 0 0 9999px rgba(255,255,255,0.10) inset;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 48px auto 32px;
+  padding: 32px 28px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 40px;
+  box-shadow: 0 4px 32px #b8eaff44;
+  gap: 24px;
+}
+
+.profile-text {
+  flex: 2;
+}
+.profile-image-box {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+.profile-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #f8bfe9;
+  box-shadow: 0 2px 16px #c3f0ff;
+  background: #fff;
+  transition: transform 0.4s;
+}
+.profile-img:hover {
+  transform: scale(1.07) rotate(-4deg);
+}
+
+h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ea7fc7 60%, #9ed3f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 6px 16px #f8bfe933, 0 0 8px #ccefff55;
+  letter-spacing: 2.5px;
+  font-family: 'Zen Maru Gothic', 'Kiwi Maru', 'Arial', sans-serif;
+  margin-bottom: 10px;
+  animation: pop 1.3s cubic-bezier(.5,1.8,.5,1) forwards;
+  opacity: 0;
+}
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+header p, .blog-post, .work-item h3 {
+  background: #fff4fa;
+  border-radius: 18px;
+  padding: 8px 18px;
+  box-shadow: 0 1px 12px #fceabb88;
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 1.13em;
+  color: #a38fc0;
+}
+
+.section {
+  max-width: 900px;
+  margin: 28px auto;
+  background: rgba(255,255,255,0.90);
+  border-radius: 32px;
+  box-shadow: 0 2px 20px #ccefff44;
+  padding: 28px 20px 20px;
+  margin-bottom: 32px;
+}
+
+h2 {
+  color: #9ed3f7;
+  font-family: 'Zen Maru Gothic', 'Kiwi Maru', 'Arial', sans-serif;
+  font-size: 1.45em;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.blog {
+  grid-template-columns: 1fr;
+}
+.blog-post {
+  background: #fff4fa;
+  border-left: 6px solid #ea7fc7;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 8px #fceabb;
+  font-size: 15px;
+}
+.blog-post h3 {
+  color: #ea7fc7;
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+/* 横並びイラストギャラリー */
+.illust-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #ea7fc7 #fff4fa;
+}
+.illust-row img {
+  width: 180px;
+  height: auto;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 8px #f8bfe9;
+  border: 2px solid #f8bfe9;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.illust-row img:hover {
+  transform: scale(1.07) rotate(-4deg);
+}
+.illust-row::-webkit-scrollbar {
+  height: 8px;
+  background: #fff4fa;
+}
+.illust-row::-webkit-scrollbar-thumb {
+  background: #ea7fc7;
+  border-radius: 8px;
+}
+
+/* 花びら */
+.petal {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 2;
+  animation: fall 6s linear infinite;
+}
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1.1);
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg) scale(0.8);
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-flex {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 24px 8px;
+  }
+  .profile-image-box {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .profile-img {
+    margin-bottom: 10px;
+  }
+  .section {
+    padding: 10px;
+  }
+  h1 { font-size: 1.3em; }
+  .illust-row img {
+    width: 120px;
+  }
+}
